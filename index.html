@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario Personal</title>
+  <link rel="stylesheet" href="calendario.css" />
+</head>
+<body>
+  <div class="calendar-app">
+    <header class="calendar-header">
+      <div>
+        <h1>Mi Calendario</h1>
+        <p>Planifica citas, entrenamientos, cumpleaños y eventos recurrentes.</p>
+      </div>
+      <div class="month-nav">
+        <button id="prevMonth">◀</button>
+        <div>
+          <span id="monthLabel"></span>
+          <span id="yearLabel"></span>
+        </div>
+        <button id="nextMonth">▶</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar-board">
+        <div class="week-days">
+          <div>Lun</div>
+          <div>Mar</div>
+          <div>Mié</div>
+          <div>Jue</div>
+          <div>Vie</div>
+          <div>Sáb</div>
+          <div>Dom</div>
+        </div>
+        <div id="daysGrid" class="days-grid"></div>
+      </section>
+    </main>
+
+    <div id="eventModal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="modalTitle">Añadir evento</h2>
+          <button id="closeModal">×</button>
+        </div>
+        <form id="eventForm" class="event-form">
+          <label>
+            Tipo de evento
+            <select id="eventType" required>
+              <option value="cita">Cita médica</option>
+              <option value="entrenamiento">Entrenamiento</option>
+              <option value="cumpleanos">Cumpleaños</option>
+              <option value="otro">Otro evento</option>
+            </select>
+          </label>
+
+          <label>
+            Título
+            <input id="eventTitle" type="text" placeholder="Ej. Consulta dental" required />
+          </label>
+
+          <label>
+            Fecha
+            <input id="eventDate" type="date" required />
+          </label>
+
+          <div class="time-group">
+            <label>
+              Hora inicio
+              <input id="eventStart" type="time" />
+            </label>
+            <label class="end-time">
+              Hora fin
+              <input id="eventEnd" type="time" />
+            </label>
+          </div>
+
+          <label>
+            Repetición
+            <select id="eventRepeat">
+              <option value="none">No se repite</option>
+              <option value="weekly">Semanal</option>
+              <option value="monthly">Mensual</option>
+              <option value="yearly">Anual</option>
+            </select>
+          </label>
+
+          <label>
+            Notas opcionales
+            <textarea id="eventNotes" rows="3" placeholder="Detalles, dirección o recordatorio"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="button" id="deleteEventBtn" class="danger hidden">Borrar evento</button>
+            <button type="submit" class="primary">Guardar evento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="calendario.js"></script>
+</body>
+</html>
